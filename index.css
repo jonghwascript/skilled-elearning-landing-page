@@ -69,6 +69,10 @@ svg {
   max-width: 100%;
 }
 
+a {
+  text-decoration: none;
+}
+
 button {
   font: inherit;
   cursor: pointer;
@@ -94,6 +98,7 @@ body {
 }
 
 .btn {
+  display: inline-block;
   padding: 16px 32px;
   border-radius: var(--radius-button);
   font-size: 1.125rem; /* 18px */
@@ -102,11 +107,11 @@ body {
   color: var(--color-white);
 }
 
-.btn--mobile {
+/* .btn--mobile {
   padding: 12px 24px;
   font-size: 1rem;
   line-height: 1.75rem;
-}
+} */
 
 .btn--black {
   background-color: var(--color-blue-900);
