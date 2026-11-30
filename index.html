@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/favicon-32x32.png"
+    />
+    <link
+      rel="stylesheet"
+      href="index.css"
+    />
+
+    <title>Frontend Mentor | Skilled e-learning landing page</title>
+  </head>
+  <body>
+    <header class="c-header">
+      <img
+        class="c-header__logo"
+        src="./assets/logo-dark.svg"
+        alt="Skilled"
+      />
+      <a class="btn btn--black btn--mobile" href="#">Get Started</a>
+    </header>
+    <main class="c-main">
+      <section class="c-hero">
+        <div class="c-hero__text">
+          <h1 class="c-hero__title">Maximize skill, minimize budget</h1>
+          <p class="c-hero__description">
+            Our modern courses across a range of in-demand skills will give you
+            the knowledge you need to live the life you want.
+          </p>
+          <a class="btn btn--orange btn--mobile" href="#">Get Started</a>
+        </div>
+        <picture>
+          <source
+            media="(min-width: 64em)"
+            srcset="./assets/image-hero-desktop.png"
+          />
+          <source
+            media="(min-width: 48em)"
+            srcset="./assets/image-hero-tablet.png"
+          />
+          <img
+            src="./assets/image-hero-mobile.png"
+            alt=""
+          />
+        </picture>
+      </section>
+      <section class="c-content">
+        <h2 class="c-content__title">Check out our most popular courses!</h2>
+        <ul class="c-content__list" role="list">
+          <li class="c-content__card">
+            <img
+              class="c-content__icon"
+              src="./assets/icon-animation.svg"
+              alt=""
+            />
+            <div class="c-content__text">
+              <h3 class="c-content__card-title">Animation</h3>
+              <p class="c-content__description">
+                Learn the latest animation techniques to create stunning motion
+                design and captivate your audience.
+              </p>
+              <a class="btn-link" href="#">Get Started<span class="u-sr-only"> Animation course</span></a>
+            </div>
+          </li>
+          <li class="c-content__card">
+            <img
+              class="c-content__icon"
+              src="./assets/icon-design.svg"
+              alt=""
+            />
+            <div class="c-content__text">
+              <h3 class="c-content__card-title">Design</h3>
+              <p class="c-content__description">
+                Create beautiful, usable interfaces to help shape the future of
+                how the web looks.
+              </p>
+              <a class="btn-link" href="#">Get Started<span class="u-sr-only"> Design course</span></a>
+            </div>
+          </li>
+          <li class="c-content__card">
+            <img
+              class="c-content__icon"
+              src="./assets/icon-photography.svg"
+              alt=""
+            />
+            <div class="c-content__text">
+              <h3 class="c-content__card-title">Photography</h3>
+              <p class="c-content__description">
+                Explore critical fundamentals like lighting, composition, and
+                focus to capture exceptional photos.
+              </p>
+              <a class="btn-link" href="#">Get Started<span class="u-sr-only"> Photography course</span></a>
+            </div>
+          </li>
+          <li class="c-content__card">
+            <img
+              class="c-content__icon"
+              src="./assets/icon-crypto.svg"
+              alt=""
+            />
+            <div class="c-content__text">
+              <h3 class="c-content__card-title">Crypto</h3>
+              <p class="c-content__description">
+                All you need to know to get started investing in crypto. Go from
+                beginner to advanced with this 54 hour course.
+              </p>
+              <a class="btn-link" href="#">Get Started<span class="u-sr-only"> Crypto course</span></a>
+            </div>
+          </li>
+          <li class="c-content__card">
+            <img
+              class="c-content__icon"
+              src="./assets/icon-business.svg"
+              alt=""
+            />
+            <div class="c-content__text">
+              <h3 class="c-content__card-title">Business</h3>
+              <p class="c-content__description">
+                A step-by-step playbook to help you start, scale, and sustain your
+                business without outside investment.
+              </p>
+              <a class="btn-link" href="#">Get Started<span class="u-sr-only"> Business course</span></a>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer class="c-footer">
+      <img
+        class="c-footer__logo"
+        src="./assets/logo-light.svg"
+        alt="Skilled"
+      />
+      <a class="btn btn--black btn--mobile" href="#">Get Started</a>
+    </footer>
+  </body>
+</html>
