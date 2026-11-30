@@ -10,12 +10,12 @@
 
   /* 그라디언트 */
   --gradient-pink: linear-gradient(
-    to bottom,
+    to top,
     hsl(322, 87%, 55%) 0%,
     hsl(13, 100%, 64%) 100%
   );
   --gradient-purple: linear-gradient(
-    to right,
+    to bottom,
     hsl(237, 100%, 64%) 0%,
     hsl(322, 87%, 55%) 100%
   );
