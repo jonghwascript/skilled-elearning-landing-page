@@ -145,6 +145,58 @@ body {
     var(--gradient-purple);
 }
 
+.c-header,
+.c-main,
+.c-footer {
+  width: min(100%, 375px);
+  padding-inline: 20px;
+}
+
+.c-header {
+  padding-block: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.c-header__logo{
+  width: 80px;
+  height: 20px;
+}
+
+.c-main {
+  margin-top: var(--space-800);
+}
+
+.c-hero{
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-600);
+}
+
+.c-hero__title {
+  font-size: 2.5rem; /* 40px */
+  font-weight: 800; /* ExtraBold */
+  line-height: 1.2;
+}
+
+.c-hero__description{
+  margin-block-start: var(--space-300);
+  font-size: 1.125rem; /* 18px*/
+  line-height: 1.5;
+  color: var(--color-grey);
+}
+
+.c-hero__link{
+  margin-block-start: var(--space-500);
+}
+
+.c-hero__image{
+  width: 100%;
+  height: auto;
+  aspect-ratio: 335 / 320;
+}
+
 /* ===== 인기 강좌 영역 ===== */
 /* 태블릿 이상: 제목 카드 1칸 + 강좌 카드 5칸 = 2열 × 3행 */
 @media (min-width: 48em) {
