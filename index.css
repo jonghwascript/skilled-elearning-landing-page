@@ -197,6 +197,77 @@ body {
   aspect-ratio: 335 / 320;
 }
 
+.c-content {
+  margin-block-start: var(--space-800);
+}
+
+.c-content__title{
+  padding: var(--space-400);
+  border-radius: 15px;
+  background: var(--gradient-pink);
+  color: var(--color-white);
+  font-size: 1.5rem; /* 24px */
+  font-weight: 800; /* ExtraBold */
+  line-height: 1.2;
+}
+
+.c-content__list {
+  margin-block-start: 60px;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(5, auto);
+  row-gap: 60px;
+}
+
+.c-content__card {
+  padding-block-start: var(--space-800);
+  padding-block-end: var(--space-500);
+  padding-inline-start: var(--space-400);
+  padding-inline-end: var(--space-400);
+  background-color: var(--color-white);
+  border-radius: 15px;
+  /* border: 1px solid #979797; */
+  box-shadow: 0px 25px 50px 0px rgba(6, 22, 141, 0.0442);
+  position: relative;
+}
+
+.c-content__icon{
+  position: absolute;
+  top: -28px;
+  left: 32px;
+}
+
+.c-content__text{
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+}
+
+.c-content__card-title{
+  font-size: 1.25rem; /* 20px */
+  font-weight: 800; /* ExtraBold */
+  color: var(--color-blue-900);
+  line-height: 1.2;
+}
+
+.c-content__description{
+  font-size: 1rem;
+  font-weight: 700; 
+  color: var(--color-grey);
+  line-height: 1.5;
+}
+
+.c-content__link{
+  font-size: 1.125rem; /* 18px */
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-pink-600);
+}
+
+.c-content__link:hover{
+  color: var( --color-pink-300);
+}
+
 /* ===== 인기 강좌 영역 ===== */
 /* 태블릿 이상: 제목 카드 1칸 + 강좌 카드 5칸 = 2열 × 3행 */
 @media (min-width: 48em) {
