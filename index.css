@@ -158,7 +158,8 @@ body {
   z-index: 1;
 }
 
-.c-header__logo, .c-footer__logo {
+.c-header__logo,
+.c-footer__logo {
   width: 80px;
   height: 20px;
 }
@@ -341,11 +342,6 @@ body {
      HTML의 목록 의미(ul/li)는 그대로 유지됨 */
   .c-content__list {
     display: contents;
-  }
-
-  .c-footer__logo {
-    width: 80px;
-    height: 20px;
   }
 }
 
