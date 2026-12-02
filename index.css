@@ -35,8 +35,7 @@
   --space-1000: 5rem; /* 80 */
   --space-1600: 8rem; /* 128 */
   --space-1800: 9rem; /* 144 */
-
-  /* 둥글기 */
+  --space-1900: 10rem; /* 160 */ /* 둥글기 */
   --radius-button: 28px;
 }
 
@@ -108,12 +107,6 @@ body {
   color: var(--color-white);
 }
 
-/* .btn--mobile {
-  padding: 12px 24px;
-  font-size: 1rem;
-  line-height: 1.75rem;
-} */
-
 .btn--black {
   background-color: var(--color-blue-900);
 }
@@ -151,6 +144,7 @@ body {
 .c-footer {
   width: min(100%, 375px);
   padding-inline: 20px;
+  margin-inline: auto;
 }
 
 .c-header {
@@ -227,6 +221,8 @@ body {
 }
 
 .c-content__card {
+  display: flex; /* .c-content__text가 카드 높이를 다 채우게 함 */
+  flex-direction: column;
   padding-block-start: var(--space-800);
   padding-block-end: var(--space-500);
   padding-inline-start: var(--space-400);
@@ -248,6 +244,7 @@ body {
 .c-content__text {
   display: flex;
   flex-direction: column;
+  flex-grow: 1;
   gap: var(--space-300);
 }
 
@@ -266,6 +263,8 @@ body {
 }
 
 .c-content__link {
+  margin-block-start: auto; /* 남는 공간을 위로 밀어 링크를 맨 아래에 둠 */
+  align-self: flex-start; /* 클릭 영역을 글자 폭만큼만 */
   font-size: 1.125rem; /* 18px */
   font-weight: 700;
   line-height: 1.5;
@@ -279,10 +278,13 @@ body {
 .c-footer {
   margin-block-start: 80px;
   padding: 24px 20px;
+  background-color: var(--color-blue-900);  
+}
+
+.c-footer__wrapper{
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: var(--color-blue-900);
 }
 
 /* ===== 인기 강좌 영역 ===== */
@@ -293,6 +295,7 @@ body {
   .c-footer {
     width: min(100%, 768px);
     padding-inline: var(--space-550);
+    margin-inline: auto;
   }
 
   /* 태블릿 헤더: Figma 96px = padding 24 + 버튼 48 + 24 */
@@ -338,8 +341,59 @@ body {
     display: contents;
   }
 
-  .c-footer__logo{
-    width: 78px;
+  .c-footer__logo {
+    width: 80px;
     height: 20px;
+  }
+}
+
+@media (min-width: 64em) {
+  .c-footer {
+    width: 100%;
+  }
+
+  .c-header,
+  .c-footer__wrapper {
+    width: min(100%, 1120px);
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+
+  .c-main {
+    width: min(100%, 1440px);
+    padding-inline: var(--space-1900);
+    margin-inline: auto;
+    overflow-x: initial;
+  }
+
+  .c-hero {
+    gap: var(--space-400);
+  }
+
+  .c-hero__text{
+    padding-block: 110.5px;
+  }
+
+  .c-hero__title{
+    font-size: 56px;
+  }
+
+  .c-hero__image {
+    width: 1046px;
+    margin-block-start: -312px; /* 목표 -141 − (헤더 107 + main 여백 64) */
+    margin-inline-start: -5px;
+  }
+  .c-header__link,
+  .c-hero__link,
+  .c-footer__link {
+    padding: 16px 32px;
+  }
+
+  .c-content {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .c-content__title{
+    font-size: 32px;
   }
 }
