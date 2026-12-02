@@ -30,6 +30,7 @@
   --space-550: 2.75rem; /* 44 */
   --space-600: 3rem; /* 48 */
   --space-700: 3.5rem; /* 56 */
+  --space-750: 3.75rem; /* 60 */
   --space-800: 4rem; /* 64 */
   --space-1000: 5rem; /* 80 */
   --space-1600: 8rem; /* 128 */
@@ -209,14 +210,17 @@ body {
   font-size: 1.5rem; /* 24px */
   font-weight: 800; /* ExtraBold */
   line-height: 1.2;
+  box-shadow:
+    inset 0 1px 0 hsl(13, 100%, 70%),
+    0 1px 3px hsl(0 0% 0% / 0.2);
 }
 
 .c-content__list {
-  margin-block-start: 60px;
+  margin-block-start: var(--space-750);
   display: grid;
   grid-template-columns: 1fr;
   grid-template-rows: repeat(5, auto);
-  row-gap: 60px;
+  row-gap: var(--space-750);
 }
 
 .c-content__card {
@@ -226,8 +230,9 @@ body {
   padding-inline-end: var(--space-400);
   background-color: var(--color-white);
   border-radius: 15px;
-  /* border: 1px solid #979797; */
-  box-shadow: 0px 25px 50px 0px rgba(6, 22, 141, 0.0442);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.24);
   position: relative;
 }
 
@@ -283,6 +288,7 @@ body {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-400); /* 32px: 시안 값과 다르면 바꾸기 */
+    row-gap: var(--space-750);
   }
 
   /* ul 상자를 레이아웃에서만 없애서 li들이 .c-content의 grid 칸이 되게 함.
