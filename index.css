@@ -24,6 +24,7 @@
   --space-100: 0.5rem; /* 8 */
   --space-150: 0.75rem; /* 12 */
   --space-200: 1rem; /* 16 */
+  --space-250: 1.25rem; /* 20 */
   --space-300: 1.5rem; /* 24 */
   --space-400: 2rem; /* 32 */
   --space-500: 2.5rem; /* 40 */
@@ -33,11 +34,19 @@
   --space-750: 3.75rem; /* 60 */
   --space-800: 4rem; /* 64 */
   --space-1000: 5rem; /* 80 */
-  --space-1600: 8rem; /* 128 */
-  --space-1800: 9rem; /* 144 */
   --space-1900: 10rem; /* 160 */
 
+  /* 글자 크기 */
+  --font-size-100: 1rem; /* 16 */
+  --font-size-200: 1.125rem; /* 18 */
+  --font-size-300: 1.25rem; /* 20 */
+  --font-size-400: 1.5rem; /* 24 */
+  --font-size-500: 2rem; /* 32 */
+  --font-size-600: 2.5rem; /* 40 */
+  --font-size-700: 3.5rem; /* 56 */
+
   /* 둥글기 */
+  --radius-card: 15px;
   --radius-button: 28px;
 }
 
@@ -83,7 +92,7 @@ button {
 body {
   min-height: 100vh;
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 1rem;
+  font-size: var(--font-size-100);
 }
 
 /* 화면에서는 숨기고 스크린 리더에는 읽히게 하는 클래스 */
@@ -101,9 +110,9 @@ body {
 
 .btn {
   display: inline-block;
-  padding: 16px 32px;
+  padding: var(--space-200) var(--space-400);
   border-radius: var(--radius-button);
-  font-size: 1.125rem; /* 18px */
+  font-size: var(--font-size-200);
   font-weight: 700;
   line-height: 1.5;
   color: var(--color-white);
@@ -145,12 +154,12 @@ body {
 .c-main,
 .c-footer {
   width: min(100%, 375px);
-  padding-inline: 20px;
+  padding-inline: var(--space-250);
   margin-inline: auto;
 }
 
 .c-header {
-  padding-block: 16px;
+  padding-block: var(--space-200);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -176,14 +185,14 @@ body {
 }
 
 .c-hero__title {
-  font-size: 2.5rem; /* 40px */
+  font-size: var(--font-size-600);
   font-weight: 800; /* ExtraBold */
   line-height: 1.2;
 }
 
 .c-hero__description {
   margin-block-start: var(--space-300);
-  font-size: 1.125rem; /* 18px*/
+  font-size: var(--font-size-200);
   line-height: 1.5;
   color: var(--color-grey);
 }
@@ -204,10 +213,10 @@ body {
 
 .c-content__title {
   padding: var(--space-400);
-  border-radius: 15px;
+  border-radius: var(--radius-card);
   background: var(--gradient-pink);
   color: var(--color-white);
-  font-size: 1.5rem; /* 24px */
+  font-size: var(--font-size-400);
   font-weight: 800; /* ExtraBold */
   line-height: 1.2;
   box-shadow:
@@ -231,7 +240,7 @@ body {
   padding-inline-start: var(--space-400);
   padding-inline-end: var(--space-400);
   background-color: var(--color-white);
-  border-radius: 15px;
+  border-radius: var(--radius-card);
   box-shadow:
     0 1px 3px rgba(0, 0, 0, 0.12),
     0 1px 2px rgba(0, 0, 0, 0.24);
@@ -240,8 +249,8 @@ body {
 
 .c-content__icon {
   position: absolute;
-  top: -28px;
-  left: 32px;
+  top: -28px; /* 아이콘 높이 56의 절반만큼 카드 위로 */
+  left: var(--space-400);
 }
 
 .c-content__text {
@@ -252,14 +261,14 @@ body {
 }
 
 .c-content__card-title {
-  font-size: 1.25rem; /* 20px */
+  font-size: var(--font-size-300);
   font-weight: 800; /* ExtraBold */
   color: var(--color-blue-900);
   line-height: 1.2;
 }
 
 .c-content__description {
-  font-size: 1rem;
+  font-size: var(--font-size-100);
   font-weight: 700;
   color: var(--color-grey);
   line-height: 1.5;
@@ -268,7 +277,7 @@ body {
 .c-content__link {
   margin-block-start: auto; /* 남는 공간을 위로 밀어 링크를 맨 아래에 둠 */
   align-self: flex-start; /* 클릭 영역을 글자 폭만큼만 */
-  font-size: 1.125rem; /* 18px */
+  font-size: var(--font-size-200);
   font-weight: 700;
   line-height: 1.5;
   color: var(--color-pink-600);
@@ -279,8 +288,8 @@ body {
 }
 
 .c-footer {
-  margin-block-start: 80px;
-  padding: 24px 20px;
+  margin-block-start: var(--space-1000);
+  padding: var(--space-300) var(--space-250);
   background-color: var(--color-blue-900);
 }
 
@@ -373,7 +382,7 @@ body {
   }
 
   .c-hero__title {
-    font-size: 56px;
+    font-size: var(--font-size-700);
   }
 
   .c-hero__image {
@@ -385,7 +394,7 @@ body {
   .c-header__link,
   .c-hero__link,
   .c-footer__link {
-    padding: 16px 32px;
+    padding: var(--space-200) var(--space-400);
   }
 
   .c-content {
@@ -393,6 +402,6 @@ body {
   }
 
   .c-content__title {
-    font-size: 32px;
+    font-size: var(--font-size-500);
   }
 }
