@@ -1,101 +1,120 @@
-# Frontend Mentor - Skilled e-learning landing page
+# Frontend Mentor - Skilled e-learning landing page solution
 
-![Design preview for the Skilled e-learning landing page coding challenge](./preview.jpg)
+This is a solution to the [Skilled e-learning landing page challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/skilled-elearning-landing-page-S1ObDrZ8q). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for purchasing this premium Frontend Mentor coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [What I learned](#what-i-learned)
+  - [Continued development](#continued-development)
+  - [Useful resources](#useful-resources)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects. These premium challenges are perfect portfolio pieces, so please feel free to use what you create in your portfolio to show others.
+## Overview
 
-**To do this challenge, you need a decent understanding of HTML and CSS.**
+### The challenge
 
-## The challenge
-
-Your challenge is to build out this landing page and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout depending on their device's screen size
 - See hover states for interactive elements
 
-### Want some support on the challenge?
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![Desktop (1440px) screenshot of the Skilled landing page](./screenshot.jpg)
 
-## Where to find everything
+### Links
 
-Your task is to build out the project to the design file provided. You can download the Figma design file on the platform. You can download the design file on the platform. **Please be sure not to share them with anyone else.** The design download comes with a `README.md` file as well to help you get set up.
+- Solution URL: [GitHub repository](https://github.com/jonghwascript/skilled-elearning-landing-page)
+- Live Site URL: [GitHub Pages](https://jonghwascript.github.io/skilled-elearning-landing-page/)
 
-All the required assets for this project are in the `/assets` folder. The assets are already exported for the correct screen size and optimized. Some images are reusable at multiple screen sizes, some are for specific layouts. We also include WEBP and PNG versions and different resolutions of the hero image, so you can choose to use whichever format and resolution you like or even look into letting the browser choose which image to use based on specific conditions. For this, you can look into [responsive images](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images) to learn more.
+## My process
 
-The design system in the design file will give you more information about the various colors, fonts, and styles used in this project. Our fonts always come from [Google Fonts](https://fonts.google.com/).
+### Built with
 
-## Using AI coding assistants
+- Semantic HTML5 markup (`header`, `main`, `section`, `footer`, `ul`/`li` for the course cards)
+- CSS custom properties as design tokens (colors, spacing, font sizes, radius, shadow)
+- Flexbox
+- CSS Grid
+- Mobile-first workflow with `em` breakpoints (`48em` tablet, `64em` desktop)
+- `<picture>` with `media` sources for the mobile / tablet / desktop hero images
+- BEM-style class names (`c-hero__image`, `c-content__card`, …)
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+### What I learned
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+**1. Keep the content at 1120px, but never let it touch the screen edge**
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+At first I used a fixed `padding-inline: 160px` on desktop. It matched the 1440px design, but at 1024px the content became too narrow and the header touched the edges. `max()` solved both cases with one line:
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+```css
+.c-header,
+.c-main {
+  width: 100%;
+  /* 1440px screen: (1440 - 1120) / 2 = 160px, 1024px screen: at least 44px */
+  padding-inline: max(var(--space-550), (100% - 1120px) / 2);
+}
+```
 
-## Building your project
+**2. Scale the hero image with the screen**
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+The desktop hero image is 1046px wide and moved up by 312px in the design. To keep it from being cut off on smaller desktop screens, both values shrink in proportion to the 1440px design:
 
-1. Separate the `starter-code` from the rest of this project and rename it to something meaningful for you. Initialize the codebase as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/). **⚠️ IMPORTANT ⚠️: There are already a couple of `.gitignore` files in this project. Please do not remove them or change the content of the files. If you create a brand new project, please use the `.gitignore` files provided in your new codebase. This is to avoid the accidental upload of the design files to GitHub. With these premium challenges, please be sure not to share the design files in your GitHub repo. Thanks!**
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+```css
+.c-hero__image {
+  width: min(1046px, 100vw * 1046 / 1440);
+  margin-block-start: max(-312px, 100vw * -312 / 1440);
+}
+```
 
-## Deploying your project
+`overflow-x: clip` on `main` cuts off the part of the image that goes past the screen, without creating a horizontal scrollbar.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+**3. Push the card link to the bottom**
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+Cards in the same row have different text lengths. Making the card a flex column and giving the link `margin-block-start: auto` lines up every "Get Started" link at the bottom.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+```css
+.c-content__link {
+  margin-block-start: auto; /* takes all the free space above the link */
+  align-self: flex-start;   /* keeps the click area as wide as the text */
+}
+```
 
-## Create a custom `README.md`
+**4. Let list items join the parent grid**
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+On tablet and desktop the "Check out our most popular courses!" title and the five course cards share one grid. `display: contents` on the `ul` lets each `li` become a grid item, while the list semantics stay in the HTML.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+**5. Small cleanups inspired by _Refactoring UI_**
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+- Replaced hard-coded sizes with tokens (`--space-*`, `--font-size-*`, `--radius-card`, `--shadow-sm`).
+- Added a visible `:focus-visible` outline so keyboard users can see where they are.
 
-## Submitting your solution
+### Continued development
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+- **Color contrast**: The grey description text (3.57:1) and the pink card links (3.44:1) are below the WCAG 4.5:1 guideline for normal text, and the button hover states make the white text even harder to read. I kept them to match the design, but I want to handle contrast better in future projects.
+- **Responsive images**: The `<picture>` element only uses PNG at 1x. Next time I want to add the WEBP and `@2x` versions with `srcset`.
+- **Fewer magic numbers**: Some values like `110.5px` and the hero image offsets come straight from the design. I'd like to find layouts that need fewer of these.
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+### Useful resources
 
-**⚠️ IMPORTANT ⚠️: With these premium challenges, please be sure not to upload the design files to GitHub when you're submitting to the platform and sharing it around. If you've created a brand new project, the easiest way to do that is to copy across the `.gitignore` provided in this starter project.**
+- [MDN - Responsive images](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images) - How `<picture>` and `media` choose an image per screen size.
+- [MDN - max()](https://developer.mozilla.org/en-US/docs/Web/CSS/max) - Used for the fluid side padding.
+- [MDN - :focus-visible](https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible) - Showing focus outlines only for keyboard users.
+- [Refactoring UI](https://www.refactoringui.com/) - Ideas for spacing / type scales and shadows.
 
-## Sharing your solution
+### AI Collaboration
 
-There are multiple places you can share your solution:
+I used **Claude Code** (in VS Code) as a pair programmer.
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+- **How I used it**: Calculating element positions from Figma values, reviewing my CSS, fixing layout bugs (like the 1024px breakpoint), refactoring values into tokens, writing commit messages, and setting up GitHub Pages.
+- **What worked well**: Asking it to fix one thing at a time and explain _why_, then checking the result in the browser myself before committing.
+- **What didn't**: It sometimes needed the exact Figma numbers from me. It can't see the design file, so I had to measure and pass along the values.
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+## Author
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-**Have fun building!** 🚀
+- GitHub - [@jonghwascript](https://github.com/jonghwascript)
