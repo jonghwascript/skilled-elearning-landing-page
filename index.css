@@ -34,7 +34,6 @@
   --space-750: 3.75rem; /* 60 */
   --space-800: 4rem; /* 64 */
   --space-1000: 5rem; /* 80 */
-  --space-1900: 10rem; /* 160 */
 
   /* 글자 크기 */
   --font-size-100: 1rem; /* 16 */
@@ -373,18 +372,18 @@ a:focus-visible {
     width: 100%;
   }
 
+  /* 화면 전체 폭을 쓰고, 좌우 여백으로 내용 폭을 1120px에 맞춤.
+     1440px 화면: (1440 − 1120) / 2 = 160px 여백
+     1024px 화면: 계산값이 음수라 최소 여백 44px(--space-550)을 씀 */
   .c-header,
+  .c-main {
+    width: 100%;
+    padding-inline: max(var(--space-550), (100% - 1120px) / 2);
+  }
+
   .c-footer__wrapper {
     width: min(100%, 1120px);
     margin-inline: auto;
-    padding-inline: 0;
-  }
-
-  .c-main {
-    width: min(100%, 1440px);
-    padding-inline: var(--space-1900);
-    margin-inline: auto;
-    overflow-x: initial;
   }
 
   .c-hero {
@@ -400,8 +399,10 @@ a:focus-visible {
   }
 
   .c-hero__image {
-    width: 1046px;
-    margin-block-start: -312px; /* 목표 -141 − (헤더 107 + main 여백 64) */
+    /* 1440px 화면에서 시안 크기, 그보다 좁으면 화면 폭에 비례해 줄어듦
+       (1024px 화면이면 0.71배: 폭 744px, 위로 222px) */
+    width: min(1046px, 100vw * 1046 / 1440);
+    margin-block-start: max(-312px, 100vw * -312 / 1440); /* 1440px 기준: 목표 -141 − (헤더 107 + main 여백 64) */
     margin-inline-start: -5px;
   }
 
