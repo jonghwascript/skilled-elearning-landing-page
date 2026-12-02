@@ -158,6 +158,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: relative;
+  z-index: 1;
 }
 
 .c-header__logo {
@@ -167,6 +169,7 @@ body {
 
 .c-main {
   margin-top: var(--space-800);
+  overflow-x: clip;
 }
 
 .c-hero {
@@ -285,6 +288,43 @@ body {
 /* ===== 인기 강좌 영역 ===== */
 /* 태블릿 이상: 제목 카드 1칸 + 강좌 카드 5칸 = 2열 × 3행 */
 @media (min-width: 48em) {
+  .c-header,
+  .c-main,
+  .c-footer {
+    width: min(100%, 768px);
+    padding-inline: var(--space-550);
+  }
+
+  /* 태블릿 헤더: Figma 96px = padding 24 + 버튼 48 + 24 */
+  .c-header {
+    padding-block: var(--space-300);
+  }
+
+  /* 태블릿 버튼: Figma 'button * mobile' 152×48 (글자 영역 104×27은 동일) */
+  .c-header__link,
+  .c-hero__link,
+  .c-footer__link {
+    padding: 10.5px var(--space-300);
+  }
+
+  .c-hero {
+    flex-direction: row;
+    gap: var(--space-300);
+  }
+
+  .c-hero__text,
+  .c-hero__picture {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+
+  .c-hero__image {
+    width: 695px;
+    max-width: none; /* 리셋의 max-width: 100%가 이미지를 부모 폭(약 328px)에 가두고 있다*/
+    margin-block-start: -241px; /* 목표 -81 − (헤더 96 + main 여백 64) */
+    margin-inline-start: -30px;
+  }
+
   .c-content {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
