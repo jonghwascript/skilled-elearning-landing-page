@@ -35,7 +35,9 @@
   --space-1000: 5rem; /* 80 */
   --space-1600: 8rem; /* 128 */
   --space-1800: 9rem; /* 144 */
-  --space-1900: 10rem; /* 160 */ /* 둥글기 */
+  --space-1900: 10rem; /* 160 */
+
+  /* 둥글기 */
   --radius-button: 28px;
 }
 
@@ -278,10 +280,10 @@ body {
 .c-footer {
   margin-block-start: 80px;
   padding: 24px 20px;
-  background-color: var(--color-blue-900);  
+  background-color: var(--color-blue-900);
 }
 
-.c-footer__wrapper{
+.c-footer__wrapper {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -370,11 +372,11 @@ body {
     gap: var(--space-400);
   }
 
-  .c-hero__text{
+  .c-hero__text {
     padding-block: 110.5px;
   }
 
-  .c-hero__title{
+  .c-hero__title {
     font-size: 56px;
   }
 
@@ -383,6 +385,7 @@ body {
     margin-block-start: -312px; /* 목표 -141 − (헤더 107 + main 여백 64) */
     margin-inline-start: -5px;
   }
+
   .c-header__link,
   .c-hero__link,
   .c-footer__link {
@@ -393,7 +396,7 @@ body {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .c-content__title{
+  .c-content__title {
     font-size: 32px;
   }
 }
